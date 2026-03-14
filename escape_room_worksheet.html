@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time to Escape! – Interactive Worksheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e8182a;
+    --pink: #f7c5cf;
+    --light-pink: #fdeef1;
+    --dark: #1a1a2e;
+    --white: #ffffff;
+    --correct: #22c55e;
+    --wrong: #ef4444;
+    --neutral: #6b7280;
+    --gold: #f59e0b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--light-pink);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--red) 0%, #c0102a 60%, #8b0e1f 100%);
+    color: white;
+    padding: 30px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '🔍';
+    position: absolute;
+    bottom: 10px; right: 50px;
+    font-size: 80px;
+    opacity: 0.15;
+  }
+  .blog-tag {
+    font-family: 'Bangers', cursive;
+    font-size: 14px;
+    letter-spacing: 3px;
+    background: rgba(255,255,255,0.2);
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(42px, 8vw, 72px);
+    letter-spacing: 2px;
+    line-height: 1;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+  }
+  .header p {
+    margin-top: 10px;
+    font-size: 15px;
+    opacity: 0.85;
+    max-width: 480px;
+  }
+
+  /* SCORE BADGE */
+  .score-banner {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .score-live {
+    background: var(--gold);
+    color: var(--dark);
+    border-radius: 30px;
+    padding: 4px 18px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  /* MAIN CONTENT */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+  }
+
+  /* READING TEXT */
+  .reading-section {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(232,24,42,0.1);
+    margin-bottom: 30px;
+    overflow: hidden;
+  }
+  .reading-header {
+    background: linear-gradient(90deg, var(--red), #f04060);
+    color: white;
+    padding: 14px 24px;
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .reading-body {
+    padding: 24px;
+    line-height: 1.8;
+    font-size: 15px;
+    color: #333;
+  }
+  .reading-body h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 18px 0 6px;
+    color: var(--dark);
+  }
+  .reading-body p { margin-bottom: 14px; }
+  .line-num {
+    color: var(--neutral);
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .part-divider {
+    background: var(--pink);
+    border-left: 5px solid var(--red);
+    padding: 10px 18px;
+    font-family: 'Bangers', cursive;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--red);
+    margin: 20px 0 16px;
+    border-radius: 0 10px 10px 0;
+  }
+
+  /* EXERCISE CARDS */
+  .exercise-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(232,24,42,0.08);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .exercise-header {
+    background: var(--pink);
+    padding: 14px 24px;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--dark);
+    border-bottom: 2px solid rgba(232,24,42,0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .exercise-header .ex-num {
+    background: var(--red);
+    color: white;
+    border-radius: 50%;
+    width: 30px; height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bangers', cursive;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .exercise-body { padding: 22px 24px; }
+
+  /* TRUE/FALSE */
+  .tf-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 14px;
+    background: var(--light-pink);
+    border-radius: 12px;
+    border: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .tf-item.answered { border-color: var(--pink); }
+  .tf-text { flex: 1; font-size: 14px; font-weight: 600; padding-top: 2px; }
+  .tf-buttons { display: flex; gap: 8px; flex-shrink: 0; }
+  .tf-btn {
+    padding: 6px 14px;
+    border: 2px solid;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+  }
+  .tf-btn.true-btn { border-color: var(--correct); color: var(--correct); }
+  .tf-btn.false-btn { border-color: var(--wrong); color: var(--wrong); }
+  .tf-btn.selected-true { background: var(--correct); color: white; }
+  .tf-btn.selected-false { background: var(--wrong); color: white; }
+  .tf-btn:hover { transform: scale(1.05); }
+  .correction-box {
+    margin-top: 10px;
+    display: none;
+  }
+  .correction-box textarea {
+    width: 100%;
+    border: 2px solid var(--pink);
+    border-radius: 10px;
+    padding: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    resize: vertical;
+    min-height: 60px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .correction-box textarea:focus { border-color: var(--red); }
+  .correction-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--wrong);
+    margin-bottom: 4px;
+  }
+
+  /* OPEN QUESTIONS */
+  .open-q { margin-bottom: 18px; }
+  .open-q label { font-size: 14px; font-weight: 700; display: block; margin-bottom: 6px; }
+  .open-q textarea, .open-q input[type="text"] {
+    width: 100%;
+    border: 2px solid var(--pink);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+    background: var(--light-pink);
+  }
+  .open-q textarea:focus, .open-q input:focus { border-color: var(--red); background: white; }
+  .open-q textarea { min-height: 70px; }
+
+  /* MULTIPLE CHOICE */
+  .mc-item { margin-bottom: 18px; }
+  .mc-question { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .mc-question .kw { color: var(--red); font-weight: 800; }
+  .mc-options { display: flex; gap: 10px; flex-wrap: wrap; }
+  .mc-option {
+    padding: 8px 18px;
+    border: 2px solid var(--pink);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    background: white;
+    transition: all 0.2s;
+  }
+  .mc-option:hover { border-color: var(--red); color: var(--red); }
+  .mc-option.selected { background: var(--red); color: white; border-color: var(--red); }
+  .mc-option.correct { background: var(--correct) !important; color: white !important; border-color: var(--correct) !important; }
+  .mc-option.wrong { background: var(--wrong) !important; color: white !important; border-color: var(--wrong) !important; }
+
+  /* WORD CHOICE (choose correct word) */
+  .wc-item { margin-bottom: 14px; font-size: 14px; font-weight: 600; }
+  .wc-select {
+    border: 2px solid var(--pink);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    background: white;
+    color: var(--dark);
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .wc-select:focus { border-color: var(--red); }
+  .wc-select.correct { border-color: var(--correct); background: #f0fdf4; color: var(--correct); }
+  .wc-select.wrong { border-color: var(--wrong); background: #fef2f2; color: var(--wrong); }
+
+  /* MATCHING */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .match-col-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--neutral);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .match-heading {
+    background: var(--light-pink);
+    border: 2px solid var(--pink);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .match-heading span.num {
+    background: var(--red);
+    color: white;
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-family: 'Bangers', cursive;
+    flex-shrink: 0;
+  }
+  .match-select {
+    border: 2px solid var(--pink);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    background: white;
+    cursor: pointer;
+    outline: none;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .match-select.correct { border-color: var(--correct); background: #f0fdf4; }
+  .match-select.wrong { border-color: var(--wrong); background: #fef2f2; }
+
+  /* WRITING */
+  .word-bank {
+    background: #e0f2fe;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .word-chip {
+    background: white;
+    border: 1.5px solid #7dd3fc;
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0369a1;
+  }
+
+  /* CHECK BUTTON */
+  .check-btn {
+    background: linear-gradient(135deg, var(--red), #c0102a);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 30px;
+    font-family: 'Bangers', cursive;
+    font-size: 20px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(232,24,42,0.4);
+    display: block;
+    margin: 24px auto 0;
+  }
+  .check-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(232,24,42,0.5); }
+  .check-btn:active { transform: translateY(0); }
+
+  /* FINAL SCORE */
+  .final-score-card {
+    background: linear-gradient(135deg, var(--dark) 0%, #2d2d50 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 36px 30px;
+    text-align: center;
+    margin-top: 10px;
+    display: none;
+  }
+  .final-score-card.visible { display: block; }
+  .final-score-card h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .big-score {
+    font-family: 'Bangers', cursive;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--gold);
+  }
+  .score-msg {
+    margin-top: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+  .emoji-big { font-size: 48px; margin: 10px 0; display: block; }
+
+  /* PROGRESS */
+  .progress-wrap {
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    height: 10px;
+    margin: 16px 0 4px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 20px;
+    transition: width 0.5s;
+    width: 0%;
+  }
+
+  /* Feedback inline */
+  .feedback {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 6px;
+    display: none;
+  }
+  .feedback.correct { color: var(--correct); display: block; }
+  .feedback.wrong { color: var(--wrong); display: block; }
+
+  @media (max-width: 600px) {
+    .match-grid { grid-template-columns: 1fr; }
+    .mc-options { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="blog-tag">MY BLOG</div>
+  <h1>TIME TO ESCAPE! 🔐</h1>
+  <p>Read the blog and complete all the activities. Your answers are saved automatically!</p>
+</div>
+
+<!-- LIVE SCORE -->
+<div class="score-banner">
+  <span>📊 Current Score:</span>
+  <span class="score-live" id="liveScore">0 / 0</span>
+  <span>answered</span>
+</div>
+
+<div class="container">
+
+  <!-- ===== READING TEXT ===== -->
+  <div class="reading-section">
+    <div class="reading-header">📖 The Blog – Read It!</div>
+    <div class="reading-body">
+      <div class="part-divider">⬡ PART ONE</div>
+      <p><em>Everybody's talking about escape rooms. Why are they so popular?</em></p>
+
+      <h3>What is an escape room?</h3>
+      <p>An escape room is a sixty-minute adventure game. You and your team are locked in a room. You have one hour to solve a mystery. In order to escape, you need to find the clues. Every clue is a piece of a puzzle that can help you escape.</p>
+
+      <h3>What do you do in an escape room?</h3>
+      <p>You explore everything in the room to find the clues that are hiding there. Everywhere you look, you might notice a clue to help you escape. For example, you move furniture, look under the carpet and examine the books on the shelves. You look closely at all the paintings on the wall. You can find a photo among objects in a drawer or a key under a lamp. There might even be a clue on the ceiling! There may even be puzzles that you have to solve. However, you have to hurry – you only have sixty minutes. The clock immediately starts counting down the minute you enter the escape room!</p>
+      <p>Even if you don't solve the mystery, the whole team will have fun. In case you don't have anyone to go with, you can go into a room with people who will become your teammates. By the time you finish, you will be friends with people you didn't know an hour before.</p>
+
+      <h3>Why do people like escape rooms?</h3>
+      <p>It's not a surprise escape rooms are so popular. They are a perfect way to spend time with your family and friends or just have fun. You have to work together as a team and work fast to solve the mystery and escape. When you and your team enter the escape room, you feel like you're in a movie.</p>
+      <p>There are now close to five thousand escape rooms around the world! To choose an escape room near you and learn more about escape rooms, look us up online.</p>
+      <p>If you liked this blog, read our blog next week, when we talk about mystery dinners.</p>
+
+      <div class="part-divider">⬡ PART TWO</div>
+      <h3>How was my experience?</h3>
+      <p>Last weekend, my family and I decided to go to an escape room. It was everything I imagined and more. When we arrived, we met the game guide. At first both of my little sisters were afraid we wouldn't solve the mystery and escape. The game guide explained that we weren't really "locked" in. He said we could immediately leave the room if we wanted to.</p>
+      <p>He told us that he could see and hear us through cameras and microphones, and that he was always available in case we needed help. He told us to use our brains and have fun.</p>
+      <p>Although my mom was clever and suggested we each look in a different area of the room, we didn't manage to find all the clues and escape on time. Our game guide opened the door and let us out, but that's fine. We still had a wonderful experience and a chance to spend time together.</p>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 1: TRUE / FALSE ===== -->
+  <div class="exercise-card">
+    <div class="exercise-header">
+      <div class="ex-num">1</div>
+      True or False? – Correct the false sentences.
+    </div>
+    <div class="exercise-body">
+
+      <div class="tf-item" id="tf1">
+        <div class="tf-text">In an escape room, you have an hour to solve the mystery.</div>
+        <div class="tf-buttons">
+          <button class="tf-btn true-btn" onclick="selectTF(1,'true')">TRUE</button>
+          <button class="tf-btn false-btn" onclick="selectTF(1,'false')">FALSE</button>
+        </div>
+      </div>
+
+      <div class="tf-item" id="tf2">
+        <div class="tf-text">You can't move any of the furniture.</div>
+        <div class="tf-buttons">
+          <button class="tf-btn true-btn" onclick="selectTF(2,'true')">TRUE</button>
+          <button class="tf-btn false-btn" onclick="selectTF(2,'false')">FALSE</button>
+        </div>
+        <div class="correction-box" id="corr2">
+          <div class="correction-label">✏️ Correct the sentence:</div>
+          <textarea placeholder="Write the correct sentence here..." id="corr2text" oninput="saveAll()"></textarea>
+        </div>
+      </div>
+
+      <div class="tf-item" id="tf3">
+        <div class="tf-text">It's a great way to meet new people.</div>
+        <div class="tf-buttons">
+          <button class="tf-btn true-btn" onclick="selectTF(3,'true')">TRUE</button>
+          <button class="tf-btn false-btn" onclick="selectTF(3,'false')">FALSE</button>
+        </div>
+      </div>
+
+      <div class="tf-item" id="tf4">
+        <div class="tf-text">There may be clues everywhere.</div>
+        <div class="tf-buttons">
+          <button class="tf-btn true-btn" onclick="selectTF(4,'true')">TRUE</button>
+          <button class="tf-btn false-btn" onclick="selectTF(4,'false')">FALSE</button>
+        </div>
+      </div>
+
+      <div class="tf-item" id="tf5">
+        <div class="tf-text">There are escape rooms only in Israel.</div>
+        <div class="tf-buttons">
+          <button class="tf-btn true-btn" onclick="selectTF(5,'true')">TRUE</button>
+          <button class="tf-btn false-btn" onclick="selectTF(5,'false')">FALSE</button>
+        </div>
+        <div class="correction-box" id="corr5">
+          <div class="correction-label">✏️ Correct the sentence:</div>
+          <textarea placeholder="Write the correct sentence here..." id="corr5text" oninput="saveAll()"></textarea>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 2: COMPREHENSION QUESTIONS ===== -->
+  <div class="exercise-card">
+    <div class="exercise-header">
+      <div class="ex-num">2</div>
+      Answer the questions – PART ONE
+    </div>
+    <div class="exercise-body">
+
+      <div class="open-q">
+        <label>1. To win the game, you have to…</label>
+        <input type="text" id="q2_1" placeholder="Complete the sentence..." oninput="saveAll()">
+      </div>
+
+      <div class="open-q">
+        <label>2a. What do you explore?</label>
+        <input type="text" id="q2_2a" placeholder="Your answer..." oninput="saveAll()">
+      </div>
+
+      <div class="open-q">
+        <label>2b. What do you look under?</label>
+        <input type="text" id="q2_2b" placeholder="Your answer..." oninput="saveAll()">
+      </div>
+
+      <div class="open-q">
+        <label>2c. What can you find in a drawer?</label>
+        <input type="text" id="q2_2c" placeholder="Your answer..." oninput="saveAll()">
+      </div>
+
+      <div class="open-q">
+        <label>2d. Why do you look at the ceiling?</label>
+        <input type="text" id="q2_2d" placeholder="Your answer..." oninput="saveAll()">
+      </div>
+
+      <div class="open-q">
+        <label>3. Complete the sentence: <em>An escape room is an amazing experience because you not only have to use your…, you also have to…</em></label>
+        <textarea id="q2_3" placeholder="Complete the sentence..." oninput="saveAll()"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 3: PART TWO QUESTION ===== -->
+  <div class="exercise-card">
+    <div class="exercise-header">
+      <div class="ex-num">3</div>
+      Answer the question – PART TWO
+    </div>
+    <div class="exercise-body">
+      <div class="open-q">
+        <label>4. What does a game guide do? Name two things.</label>
+        <textarea id="q3_4" placeholder="1. ...\n2. ..." oninput="saveAll()"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 4: MATCHING ===== -->
+  <div class="exercise-card">
+    <div class="exercise-header">
+      <div class="ex-num">4</div>
+      Match each heading to the correct information.
+    </div>
+    <div class="exercise-body">
+      <p style="font-size:13px;color:var(--neutral);margin-bottom:16px;">Match the headings (1–4) with the correct information (a–d).</p>
+
+      <div style="margin-bottom:12px;">
+        <div class="match-col-title">Information (a–d)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+          <div style="background:#fef9c3;border:1.5px solid #fde047;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;"><b>a.</b> They're a good way to have fun.</div>
+          <div style="background:#fef9c3;border:1.5px solid #fde047;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;"><b>b.</b> It's an adventure game.</div>
+          <div style="background:#fef9c3;border:1.5px solid #fde047;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;"><b>c.</b> It was wonderful!</div>
+          <div style="background:#fef9c3;border:1.5px solid #fde047;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;"><b>d.</b> You look for clues to solve a mystery.</div>
+        </div>
+      </div>
+
+      <div id="matchItems">
+        <div class="match-heading"><span class="num">1</span> What is an escape room?
+          <select class="match-select" id="m1" onchange="checkMatch(1);saveAll()">
+            <option value="">– choose –</option>
+            <option value="a">a</option>
+            <option value="b">b</option>
+            <option value="c">c</option>
+            <option value="d">d</option>
+          </select>
+        </div>
+        <div class="match-heading"><span class="num">2</span> What do you do in an escape room?
+          <select class="match-select" id="m2" onchange="checkMatch(2);saveAll()">
+            <option value="">– choose –</option>
+            <option value="a">a</option>
+            <option value="b">b</option>
+            <option value="c">c</option>
+            <option value="d">d</option>
+          </select>
+        </div>
+        <div class="match-heading"><span class="num">3</span> Why do people like escape rooms?
+          <select class="match-select" id="m3" onchange="checkMatch(3);saveAll()">
+            <option value="">– choose –</option>
+            <option value="a">a</option>
+            <option value="b">b</option>
+            <option value="c">c</option>
+            <option value="d">d</option>
+          </select>
+        </div>
+        <div class="match-heading"><span class="num">4</span> How was my experience?
+          <select class="match-select" id="m4" onchange="checkMatch(4);saveAll()">
+            <option value="">– choose –</option>
+            <option value="a">a</option>
+            <option value="b">b</option>
+            <option value="c">c</option>
+            <option value="d">d</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 5: TWO CORRECT ANSWERS ===== -->
+  <div class="exercise-card">
+    <div class="exercise-header">
+      <div class="ex-num">5</div>
+      Choose the TWO correct answers.
+    </div>
+    <div class="exercise-body">
+
+      <div class="mc-item">
+        <div class="mc-question">1. What can you <span class="kw">escape</span> from?</div>
+        <div class="mc-options" id="mc5_1" data-correct="a,c">
+          <button class="mc-option" onclick="toggleMC('mc5_1','a')">a. a room</button>
+          <button class="mc-option" onclick="toggleMC('mc5_1','b')">b. a person</button>
+          <button class="mc-option" onclick="toggleMC('mc5_1','c')">c. an object</button>
+        </div>
+        <div class="feedback" id="fb5_1"></div>
+      </div>
+
+      <div class="mc-item">
+        <div class="mc-question">2. What can you look at <span class="kw">closely</span>?</div>
+        <div class="mc-options" id="mc5_2" data-correct="b,c">
+          <button class="mc-option" onclick="toggleMC('mc5_2','a')">a. the weather</button>
+          <button class="mc-option" onclick="toggleMC('mc5_2','b')">b. an object</button>
+          <button class="mc-option" onclick="toggleMC('mc5_2','c')">c. furniture</button>
+        </div>
+        <div class="feedback" id="fb5_2"></div>
+      </div>
+
+      <div class="mc-item">
+        <div class="mc-question">3. What can be <span class="kw">clever</span>?</div>
+        <div class="mc-options" id="mc5_3" data-correct="b,c">
+          <button class="mc-option" onclick="toggleMC('mc5_3','a')">a. a carpet</button>
+          <button class="mc-option" onclick="toggleMC('mc5_3','b')">b. a dog</button>
+          <button class="mc-option" onclick="toggleMC('mc5_3','c')">c. an answer</button>
+        </div>
+        <div class="feedback" id="fb5_3"></div>
+      </div>
+
+      <div class="mc-item">
+        <div class="mc-question">4. What can you find in a <span class="kw">drawer</span>?</div>
+        <div class="mc-options" id="mc5_4" data-correct="a,b">
+          <button class="mc-option" onclick="toggleMC('mc5_4','a')">a. money</button>
+          <button class="mc-option" onclick="toggleMC('mc5_4','b')">b. keys</button>
+          <button class="mc-option" onclick="toggleMC('mc5_4','c')">c. time</button>
+        </div>
+        <div class="feedback" id="fb5_4"></div>
+      </div>
+
+      <div class="mc-item">
+        <div class="mc-question">5. Which animals have big <span class="kw">brains</span>?</div>
+        <div class="mc-options" id="mc5_5" data-correct="b,c">
+          <button class="mc-option" onclick="toggleMC('mc5_5','a')">a. people</button>
+          <button class="mc-option" onclick="toggleMC('mc5_5','b')">b. birds</button>
+          <button class="mc-option" onclick="toggleMC('mc5_5','c')">c. elephants</button>
+        </div>
+        <div class="feedback" id="fb5_5"></div>
+      </div>
+
+      <div class="mc-item">
+        <div class="mc-question">6. Where can a person <span class="kw">hide</span>?</div>
+        <div class="mc-options" id="mc5_6" data-correct="b,c">
+          <button class="mc-option" onclick="toggleMC('mc5_6','a')">a. on the ceiling</button>
+          <button class="mc-option" onclick="toggleMC('mc5_6','b')">b. under a table</button>
+          <button class="mc-option" onclick="toggleMC('mc5_6','c')">c. behind a tree</button>
+        </div>
+        <div class="feedback" id="fb5_6"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 6: WORD CHOICE ===== -->
+  <div class="exercise-card">
+    <div class="exercise-header">
+      <div class="ex-num">6</div>
+      Choose the correct word.
+    </div>
+    <div class="exercise-body">
+
+      <div class="wc-item">1. Did they manage to
+        <select class="wc-select" id="wc1" onchange="checkWordChoice(1,'escape');saveAll()">
+          <option value="">–</option>
+          <option value="escape">escape</option>
+          <option value="hide">hide</option>
+        </select>
+        from the fire?
+        <span class="feedback" id="fbwc1"></span>
+      </div>
+
+      <div class="wc-item">2. Tickets are now
+        <select class="wc-select" id="wc2" onchange="checkWordChoice(2,'available');saveAll()">
+          <option value="">–</option>
+          <option value="fine">fine</option>
+          <option value="available">available</option>
+        </select>
+        for the escape room.
+        <span class="feedback" id="fbwc2"></span>
+      </div>
+
+      <div class="wc-item">3. We
+        <select class="wc-select" id="wc3" onchange="checkWordChoice(3,'immediately');saveAll()">
+          <option value="">–</option>
+          <option value="immediately">immediately</option>
+          <option value="closely">closely</option>
+        </select>
+        called the police.
+        <span class="feedback" id="fbwc3"></span>
+      </div>
+
+      <div class="wc-item">4. Tali looked
+        <select class="wc-select" id="wc4" onchange="checkWordChoice(4,'everywhere');saveAll()">
+          <option value="">–</option>
+          <option value="in case">in case</option>
+          <option value="everywhere">everywhere</option>
+        </select>
+        , but she couldn't find her bag.
+        <span class="feedback" id="fbwc4"></span>
+      </div>
+
+      <div class="wc-item">5. Would you like another
+        <select class="wc-select" id="wc5" onchange="checkWordChoice(5,'piece');saveAll()">
+          <option value="">–</option>
+          <option value="piece">piece</option>
+          <option value="object">object</option>
+        </select>
+        of cake?
+        <span class="feedback" id="fbwc5"></span>
+      </div>
+
+      <div class="wc-item">6. How many
+        <select class="wc-select" id="wc6" onchange="checkWordChoice(6,'objects');saveAll()">
+          <option value="">–</option>
+          <option value="furniture">furniture</option>
+          <option value="objects">objects</option>
+        </select>
+        did you find in the picture?
+        <span class="feedback" id="fbwc6"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 7: WRITING ===== -->
+  <div class="exercise-card">
+    <div class="exercise-header">
+      <div class="ex-num">7</div>
+      ✍️ Writing – Why are escape rooms popular?
+    </div>
+    <div class="exercise-body">
+      <p style="font-size:14px;margin-bottom:12px;">Why do you think escape rooms are so popular? Write <strong>at least two sentences</strong>. Use the words below to help you.</p>
+      <div class="word-bank">
+        <span class="word-chip">activity</span><span class="word-chip">chance</span>
+        <span class="word-chip">collect</span><span class="word-chip">competition</span>
+        <span class="word-chip">discover</span><span class="word-chip">great</span>
+        <span class="word-chip">have a good time</span><span class="word-chip">impossible</span>
+        <span class="word-chip">mystery</span><span class="word-chip">opportunity</span>
+        <span class="word-chip">perfect</span><span class="word-chip">puzzle</span>
+        <span class="word-chip">similar</span><span class="word-chip">solve</span>
+        <span class="word-chip">type</span>
+      </div>
+      <textarea id="writing" placeholder="Write your answer here..." style="min-height:100px;" oninput="saveAll()"></textarea>
+    </div>
+  </div>
+
+  <!-- CHECK ALL BUTTON -->
+  <button class="check-btn" onclick="checkAll()">🔍 CHECK ALL ANSWERS</button>
+
+  <!-- FINAL SCORE CARD -->
+  <div class="final-score-card" id="finalCard">
+    <h2>🔐 YOUR ESCAPE ROOM SCORE</h2>
+    <span class="emoji-big" id="scoreEmoji">🏆</span>
+    <div class="big-score" id="finalScore">0/0</div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="score-msg" id="scoreMsg">Keep going!</div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// ========================
+// STATE
+// ========================
+const tfAnswers = {
+  correct: { 1:'true', 2:'false', 3:'true', 4:'true', 5:'false' }
+};
+const tfSelected = {};
+const matchCorrect = { 1:'b', 2:'d', 3:'a', 4:'c' };
+const mcSelected = {};
+
+// ========================
+// TRUE / FALSE
+// ========================
+function selectTF(num, val) {
+  tfSelected[num] = val;
+  const item = document.getElementById('tf'+num);
+  item.classList.add('answered');
+  // update buttons
+  const btns = item.querySelectorAll('.tf-btn');
+  btns.forEach(b => {
+    b.classList.remove('selected-true','selected-false');
+  });
+  btns[0].classList.toggle('selected-true', val==='true');
+  btns[1].classList.toggle('selected-false', val==='false');
+  // show correction box if false
+  const corrBox = document.getElementById('corr'+num);
+  if (corrBox) corrBox.style.display = val==='false' ? 'block' : 'none';
+  saveAll();
+  updateLiveScore();
+}
+
+// ========================
+// MATCHING
+// ========================
+function checkMatch(num) {
+  const sel = document.getElementById('m'+num);
+  const val = sel.value;
+  sel.classList.remove('correct','wrong');
+  if (val) {
+    sel.classList.add(val === matchCorrect[num] ? 'correct' : 'wrong');
+  }
+  updateLiveScore();
+}
+
+// ========================
+// MULTIPLE CHOICE (pick 2)
+// ========================
+function toggleMC(groupId, letter) {
+  if (!mcSelected[groupId]) mcSelected[groupId] = [];
+  const idx = mcSelected[groupId].indexOf(letter);
+  if (idx > -1) {
+    mcSelected[groupId].splice(idx, 1);
+  } else {
+    if (mcSelected[groupId].length >= 2) mcSelected[groupId].shift();
+    mcSelected[groupId].push(letter);
+  }
+  // update UI
+  const container = document.getElementById(groupId);
+  container.querySelectorAll('.mc-option').forEach(btn => {
+    const l = btn.textContent.trim().charAt(0).toLowerCase();
+    btn.classList.toggle('selected', mcSelected[groupId].includes(l));
+    btn.classList.remove('correct','wrong');
+  });
+  saveAll();
+  updateLiveScore();
+}
+
+function checkMCGroup(groupId) {
+  const container = document.getElementById(groupId);
+  const correct = container.dataset.correct.split(',');
+  const selected = mcSelected[groupId] || [];
+  const fb = document.getElementById('fb'+groupId.replace('mc',''));
+  container.querySelectorAll('.mc-option').forEach(btn => {
+    const l = btn.textContent.trim().charAt(0).toLowerCase();
+    btn.classList.remove('selected','correct','wrong');
+    if (correct.includes(l) && selected.includes(l)) btn.classList.add('correct');
+    else if (selected.includes(l) && !correct.includes(l)) btn.classList.add('wrong');
+    else if (correct.includes(l)) btn.classList.add('correct');
+  });
+  const isCorrect = correct.every(c => selected.includes(c)) && selected.every(s => correct.includes(s));
+  if (fb) {
+    fb.textContent = isCorrect ? '✅ Correct!' : '❌ Not quite – see highlighted answers.';
+    fb.className = 'feedback ' + (isCorrect ? 'correct' : 'wrong');
+  }
+  return isCorrect;
+}
+
+// ========================
+// WORD CHOICE
+// ========================
+function checkWordChoice(num, correct) {
+  const sel = document.getElementById('wc'+num);
+  const fb = document.getElementById('fbwc'+num);
+  const val = sel.value;
+  sel.classList.remove('correct','wrong');
+  if (val) {
+    const ok = val === correct;
+    sel.classList.add(ok ? 'correct' : 'wrong');
+    fb.textContent = ok ? '✅' : '❌';
+    fb.className = 'feedback ' + (ok ? 'correct' : 'wrong');
+  }
+  updateLiveScore();
+}
+
+// ========================
+// LIVE SCORE
+// ========================
+function updateLiveScore() {
+  let answered = 0, total = 0;
+
+  // TF (5)
+  for (let i=1;i<=5;i++) { total++; if (tfSelected[i]) answered++; }
+
+  // Match (4)
+  for (let i=1;i<=4;i++) {
+    total++;
+    const sel = document.getElementById('m'+i);
+    if (sel && sel.value) answered++;
+  }
+
+  // MC (6 groups)
+  for (let i=1;i<=6;i++) {
+    total++;
+    if (mcSelected['mc5_'+i] && mcSelected['mc5_'+i].length===2) answered++;
+  }
+
+  // Word choice (6)
+  for (let i=1;i<=6;i++) {
+    total++;
+    const sel = document.getElementById('wc'+i);
+    if (sel && sel.value) answered++;
+  }
+
+  document.getElementById('liveScore').textContent = answered + ' / ' + total;
+}
+
+// ========================
+// CHECK ALL & FINAL SCORE
+// ========================
+function checkAll() {
+  let correct = 0, total = 0;
+
+  // TF
+  for (let i=1;i<=5;i++) {
+    total++;
+    const ans = tfAnswers.correct[i];
+    if (tfSelected[i] === ans) correct++;
+  }
+
+  // Match
+  for (let i=1;i<=4;i++) {
+    total++;
+    checkMatch(i);
+    const sel = document.getElementById('m'+i);
+    if (sel && sel.value === matchCorrect[i]) correct++;
+  }
+
+  // MC
+  for (let i=1;i<=6;i++) {
+    total++;
+    const ok = checkMCGroup('mc5_'+i);
+    if (ok) correct++;
+  }
+
+  // Word choice
+  const wcCorrect = ['escape','available','immediately','everywhere','piece','objects'];
+  for (let i=1;i<=6;i++) {
+    total++;
+    checkWordChoice(i, wcCorrect[i-1]);
+    const sel = document.getElementById('wc'+i);
+    if (sel && sel.value === wcCorrect[i-1]) correct++;
+  }
+
+  // Show final card
+  const card = document.getElementById('finalCard');
+  card.classList.add('visible');
+  document.getElementById('finalScore').textContent = correct + ' / ' + total;
+  const pct = Math.round(correct/total*100);
+  document.getElementById('progressBar').style.width = pct+'%';
+
+  let emoji = '😊', msg = '';
+  if (pct===100) { emoji='🏆'; msg='PERFECT! You escaped! Outstanding work! 🎉'; }
+  else if (pct>=80) { emoji='🥇'; msg='Excellent! Almost a perfect escape! 🔑'; }
+  else if (pct>=60) { emoji='👍'; msg='Good job! Keep practising to escape! 🗝️'; }
+  else if (pct>=40) { emoji='💪'; msg='Nice try! Review the text and try again!'; }
+  else { emoji='🔒'; msg="You're still locked in! Read again and try! 💡"; }
+
+  document.getElementById('scoreEmoji').textContent = emoji;
+  document.getElementById('scoreMsg').textContent = msg;
+  card.scrollIntoView({behavior:'smooth'});
+  saveAll();
+}
+
+// ========================
+// LOCALSTORAGE
+// ========================
+const SAVE_KEY = 'escapeRoomWorksheet_v2';
+
+function saveAll() {
+  const data = {
+    tfSelected: {...tfSelected},
+    matchVals: {},
+    mcSelected: {...mcSelected},
+    wcVals: {},
+    openAnswers: {},
+    writing: document.getElementById('writing').value
+  };
+  for (let i=1;i<=4;i++) {
+    const el = document.getElementById('m'+i);
+    if (el) data.matchVals[i] = el.value;
+  }
+  for (let i=1;i<=6;i++) {
+    const el = document.getElementById('wc'+i);
+    if (el) data.wcVals[i] = el.value;
+  }
+  const openIds = ['q2_1','q2_2a','q2_2b','q2_2c','q2_2d','q2_3','q3_4','corr2text','corr5text'];
+  openIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) data.openAnswers[id] = el.value;
+  });
+  localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+}
+
+function loadAll() {
+  const raw = localStorage.getItem(SAVE_KEY);
+  if (!raw) return;
+  try {
+    const data = JSON.parse(raw);
+
+    // TF
+    if (data.tfSelected) {
+      Object.keys(data.tfSelected).forEach(k => {
+        const v = data.tfSelected[k];
+        if (v) { tfSelected[k] = v; selectTF(parseInt(k), v); }
+      });
+    }
+
+    // Match
+    if (data.matchVals) {
+      Object.keys(data.matchVals).forEach(k => {
+        const el = document.getElementById('m'+k);
+        if (el && data.matchVals[k]) {
+          el.value = data.matchVals[k];
+          checkMatch(parseInt(k));
+        }
+      });
+    }
+
+    // MC
+    if (data.mcSelected) {
+      Object.keys(data.mcSelected).forEach(g => {
+        mcSelected[g] = data.mcSelected[g];
+        const container = document.getElementById(g);
+        if (container && mcSelected[g]) {
+          container.querySelectorAll('.mc-option').forEach(btn => {
+            const l = btn.textContent.trim().charAt(0).toLowerCase();
+            btn.classList.toggle('selected', mcSelected[g].includes(l));
+          });
+        }
+      });
+    }
+
+    // Word choice
+    if (data.wcVals) {
+      const wcCorrect = ['escape','available','immediately','everywhere','piece','objects'];
+      Object.keys(data.wcVals).forEach(k => {
+        const el = document.getElementById('wc'+k);
+        if (el && data.wcVals[k]) {
+          el.value = data.wcVals[k];
+          checkWordChoice(parseInt(k), wcCorrect[parseInt(k)-1]);
+        }
+      });
+    }
+
+    // Open answers
+    if (data.openAnswers) {
+      Object.keys(data.openAnswers).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = data.openAnswers[id];
+      });
+    }
+
+    if (data.writing) document.getElementById('writing').value = data.writing;
+
+    updateLiveScore();
+  } catch(e) { console.warn('Load error', e); }
+}
+
+// Load on startup
+window.addEventListener('DOMContentLoaded', loadAll);
+</script>
+</body>
+</html>
